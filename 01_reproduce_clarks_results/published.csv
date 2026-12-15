@@ -1,0 +1,12 @@
+relationship,occupational_status_1780,occupational_status_1860,higher_education_1780,higher_education_1860
+brothers,0.578,0.522,0.479,0.326
+father_son,0.595,0.512,0.538,0.374
+uncle_nephew,0.502,0.38,0.382,0.228
+grandfather_grandson,0.451,0.362,0.381,0.249
+first_cousins,0.431,0.299,0.291,0.173
+first_cousins_once_removed,0.341,0.274,0.234,0.162
+second_cousins,0.266,0.234,0.176,0.186
+second_cousins_once_removed,0.189,0.203,0.032,0.125
+third_cousins,0.139,0.174,0.071,0.085
+third_cousins_once_removed,0.07,0.111,0.094,0.032
+fourth_cousins,0.071,0.066,0.08,0.014
