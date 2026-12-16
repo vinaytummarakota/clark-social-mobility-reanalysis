@@ -134,6 +134,13 @@ audit_outcome <- function(outcome_name) {
   list(pair_audit = pair_audit, comparison = comparison)
 }
 
+# Count unordered pairs once, even when they are related in more than one biological way
+candidate_pairs |>
+  count(lower_person_id, higher_person_id, name = "candidate_count") |>
+  count(candidate_count, name = "unordered_pairs") |>
+  mutate(excluded_for_multiple_paths = candidate_count > 1) |>
+  write_csv("results/path_counts.csv")
+
 audits <- purrr::map(unique(correlations$outcome), audit_outcome)
 audits |>
   purrr::map("pair_audit") |>

@@ -116,15 +116,11 @@ select_biological_pairs <- function(candidate_pairs, people) {
     select(person_id, birth_year, occupational_status, higher_education, is_male) |>
     mutate(birth_year = floor(birth_year))
 
-  # In cases where a pair of individuals is related in more than one way (e.g. second-cousins 
-  # via one branch and first-cousins via another), default to using the more close degree of 
-  # relationship
   candidate_pairs |>
-    # tabulate how many relationship types a given pair of individuals satisfy
     add_count(lower_person_id, higher_person_id, name = "candidate_count") |>
-    arrange(lower_person_id, higher_person_id, distance, desc(is_lineal),
-            common_ancestor_id, common_mother_id, branch_id_a, branch_id_b, person_id_a) |>
-    distinct(lower_person_id, higher_person_id, .keep_all = TRUE) |>
+    # Remove pairs who are biologically related in more than one way
+    filter(candidate_count == 1) |>
+    arrange(lower_person_id, higher_person_id) |>
     left_join(outcomes, by = join_by(person_id_a == person_id)) |>
     left_join(outcomes, by = join_by(person_id_b == person_id), suffix = c("_a", "_b")) |>
     filter(
@@ -133,7 +129,7 @@ select_biological_pairs <- function(candidate_pairs, people) {
       (!is.na(occupational_status_a) & !is.na(occupational_status_b)) |
         (!is.na(higher_education_a) & !is.na(higher_education_b))
     ) |>
-    # Same-generation relatives may be split across cohorts, but are still assigned to only one
+    # Same-generation relatives may be split across cohorts, and enter both estimates once
     mutate(
       early_cohort = birth_year_b < 1860 | (same_generation & birth_year_a < 1860),
       late_cohort = birth_year_b >= 1860 | (same_generation & birth_year_a >= 1860)
@@ -147,6 +143,7 @@ candidate_pairs <- build_candidate_pairs(people)
 biological_pairs <- select_biological_pairs(candidate_pairs, people)
 
 stopifnot(
+  all(biological_pairs$candidate_count == 1),
   all(biological_pairs$lower_person_id < biological_pairs$higher_person_id),
   !anyDuplicated(select(biological_pairs, lower_person_id, higher_person_id)),
   all(biological_pairs$is_male_a & biological_pairs$is_male_b),
