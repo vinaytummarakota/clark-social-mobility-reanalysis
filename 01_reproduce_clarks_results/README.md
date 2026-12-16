@@ -17,7 +17,7 @@ Review the files in alphabetical order. Run `01c_audit.R` alone to explore the d
 | `01e_clark_model.R` | Define Clark’s weighted regression model. |
 | `01f_estimates.R` | Calculate correlations and fit the regressions. |
 | `01g_validate_pairs.R` | Compare reconstructed pairs with the prepared spreadsheets. |
-| `01h_plot.R` | Plot published and reconstructed correlations. |
+| `01h_plot.R` | Plot the replication comparison and the four implied-genotype panels. |
 | `01i_run.R` | Run the entire workflow. |
 
 For example, to inspect brothers with occupational scores in the earlier cohort after running the script in R, use
@@ -43,6 +43,12 @@ The reconstruction contains 499,261 unordered male pairs with at least one compl
 ![Published and reconstructed correlations](results/comparison.png)
 
 The source labels `sons` and `siblings-rem` become `brothers` and `uncle_nephew` in the outputs.
+
+## Implied shared genotype
+
+![Four panels replicating the relationship in Clark’s Figure 2](results/implied_shared_genotype.png)
+
+Adapted from [Clark (2023), Figure 2B](https://pmc.ncbi.nlm.nih.gov/articles/PMC10319028/). Each panel uses only 11 reconstructed relative correlations. The horizontal coordinate is the panel’s estimated persistence b raised to the relationship distance. It is model-implied, not measured DNA sharing. The dashed line has slope h² and passes through zero. Orange circles show the two observed direct-descent correlations. All 11 classes enter the regression. The line shows the prediction with the direct-descent indicator set to zero. Some observations overlap at their exact coordinates. All parameters and weighted log-scale R² come from the log-correlation weighting specification in 01f. The figure uses no unrelated controls or separate OLS regression.
 
 ## Reconstruction
 

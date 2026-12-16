@@ -22,6 +22,7 @@ fit_clark_model <- function(estimates, error_scale) {
     persistence = persistence,
     marital_genetic_correlation = 2 * persistence - 1,
     heritability = exp(coef(model)[["(Intercept)"]]),
+    lineal_multiplier = exp(coef(model)[["is_linealTRUE"]]),
     r_squared = summary(model)$r.squared
   )
 }
